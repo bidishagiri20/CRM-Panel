@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CRM Panel
+
+A full-stack CRM application built with Next.js. Users can sign up, create a personal template, manage clients, and view structured client summaries.
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Styling**: Tailwind CSS 4
+- **Auth**: JWT (jsonwebtoken) + bcryptjs, cookie-based sessions
+- **Validation**: Zod
+- **Database**: JSON file-based store (`data/db.json`) — lightweight and zero-config for local development
+
+## Data Model
+
+- **User**: `id`, `email`, `password_hash`, `created_at`
+- **Template**: `id`, `user_id`, `specialization`, `work_style`, `default_sections`, `created_at`, `updated_at` (one per user)
+- **Client**: `id`, `user_id`, `name`, `project_summary`, `goals`, `status`, `created_at`, `updated_at` (many per user)
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Authentication**: Sign up / Sign in with email and password
+- **Template**: Define specialization, work style, and default sections
+- **Clients**: Create, edit, delete, and list client records
+- **Summary**: View a structured document per client combining template context + client details
 
-## Learn More
+## Architecture Decisions
 
-To learn more about Next.js, take a look at the following resources:
+- Used a JSON file store instead of Supabase/PostgreSQL to keep the project runnable immediately without external credentials, while keeping the data layer (`lib/db.ts`) easy to swap for a real SQL database later.
+- JWT in HTTP-only cookies for simple session management.
+- Server-side auth checks in both middleware and API routes for defense in depth.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What I Would Improve With More Time
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Swap the JSON file store for PostgreSQL/Supabase to support concurrent writes and deployment on serverless platforms.
+2. Add loading skeletons, optimistic UI updates, and toast notifications for a snappier experience.
+3. Add search, filtering, and pagination on the clients list.
